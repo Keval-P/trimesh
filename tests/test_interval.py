@@ -48,6 +48,12 @@ class IntervalTest(g.unittest.TestCase):
 
         assert g.np.allclose(truth, inter)
 
+        # a single interval can be checked against many
+        many = [[0, 2], [1, 3], [8, 9]]
+        tru = [[1, 2], [1, 3], [0, 0]]
+        assert g.np.allclose(intersection(many, [1, 4]), tru)
+        assert g.np.allclose(intersection([1, 4], many), tru)
+
         # now just run a union on these for the fun of it
         u = union(pairs.reshape((-1, 2)))
         assert g.np.allclose(u, [[0.0, 21.0], [1000.0, 1001.0], [2000.0, 2001.0]])

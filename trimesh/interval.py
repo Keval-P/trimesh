@@ -20,26 +20,28 @@ def intersection(a: ArrayLike, b: NDArray[float64]) -> NDArray[float64]:
     --------------
     a : (2, ) or (n, 2)
       Start and end of a 1D interval
-    b : (2, ) float
+    b : (2, ) or (n, 2)
       Start and end of a 1D interval
 
     Returns
     --------------
-    inter : (2, ) or (2, 2) float
-      The unioned range from the two inputs,
+    inter : (2, ) or (n, 2) float
+      The overlapping range of the two inputs,
       if not np.ptp(`inter, axis=1)` will be zero.
     """
     a = np.array(a, dtype=np.float64)
     b = np.array(b, dtype=np.float64)
 
     # convert to vectorized form
-    is_1D = a.shape == (2,)
+    is_1D = a.shape == (2,) and b.shape == (2,)
     a = a.reshape((-1, 2))
     b = b.reshape((-1, 2))
 
     # make sure they're min-max
     a.sort(axis=1)
     b.sort(axis=1)
+    # allow a single interval to be checked against many
+    a, b = np.broadcast_arrays(a, b)
     a_low, a_high = a.T
     b_low, b_high = b.T
 
