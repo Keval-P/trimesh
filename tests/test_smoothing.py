@@ -124,6 +124,17 @@ class SmoothTest(g.unittest.TestCase):
 
         assert g.np.allclose(explicit_laplacian.toarray(), laplacian.toarray())
 
+    def test_laplacian_pinned_no_mutation(self):
+        m = g.trimesh.creation.icosahedron()
+        expected = [list(n) for n in m.vertex_neighbors]
+
+        g.trimesh.smoothing.laplacian_calculation(
+            m, equal_weight=False, pinned_vertices=[0, 1, 4]
+        )
+
+        # pinning should not have altered the cached neighbors
+        assert [list(n) for n in m.vertex_neighbors] == expected
+
     def test_smooth(self):
         """
         Load a collada scene with pycollada.

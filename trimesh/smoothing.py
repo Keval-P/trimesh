@@ -302,7 +302,9 @@ def laplacian_calculation(
 
     else:
         # get the vertex neighbors from the cache
-        neighbors = mesh.vertex_neighbors
+        # copy the list as pinning replaces entries and
+        # the original is cached on the mesh
+        neighbors = list(mesh.vertex_neighbors)
 
         # if a node is pinned, it will average his coordinates by himself
         # in practice it will not move
